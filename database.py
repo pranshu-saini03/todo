@@ -41,10 +41,11 @@ try:
             """)
 
             for _, row in df.iterrows():
-                cur.execute(
-                    "INSERT INTO users (username, password) VALUES (%s, %s)",
-                    (row['username'], row['password'])
-                )
+                   cur.execute("""INSERT INTO users (username, password)
+                               VALUES (%s, %s) ON CONFLICT (username) DO NOTHING
+                               """,(row['username'], row['password'])
+)
+
 
 except Exception as e:
     print("Error:", e)
